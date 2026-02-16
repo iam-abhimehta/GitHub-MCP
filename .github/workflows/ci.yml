@@ -35,7 +35,7 @@ jobs:
     - name: Run tests
       run: npm test
       env:
-        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        GITHUB_TOKEN: ${{ secrets.MCP }}
     
     - name: Upload coverage
       uses: codecov/codecov-action@v3
