@@ -1,0 +1,28 @@
+# Docker Compose configuration for GitHub MCP Server
+
+version: '3.8'
+
+services:
+  github-mcp:
+    build: .
+    container_name: github-mcp-server
+    environment:
+      GITHUB_TOKEN: ${GITHUB_TOKEN}
+      NODE_ENV: production
+    ports:
+      - "3000:3000"
+    restart: unless-stopped
+    networks:
+      - mcp-network
+    volumes:
+      - ./logs:/app/logs
+    healthcheck:
+      test: ["CMD", "node", "-e", "require('http').get('http://localhost:3000/health', (r) => {if (r.statusCode !== 200) throw new Error(r.statusCode)})"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+networks:
+  mcp-network:
+    driver: bridge
